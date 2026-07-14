@@ -17,6 +17,12 @@
 
 #define SOFTWARE_NAME L"Sandboxie-Plus"
 
+// When compiling SbieDrv with SBIE_DEVELOPER (msbuild /p:SBIE_DEVELOPER=1),
+// KphValidateCertificate() skips Certificate.dat and enables all premium options.
+#ifdef SBIE_DEVELOPER
+#pragma message("SBIE_DEVELOPER: premium features unlocked (do not redistribute)")
+#endif
+
 typedef union _SCertInfo {
     unsigned long long State;
     struct {

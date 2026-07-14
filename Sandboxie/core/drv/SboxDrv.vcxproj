@@ -154,6 +154,12 @@
     <PostBuildEventUseInBuild>false</PostBuildEventUseInBuild>
     <TargetName>SbieDrv</TargetName>
   </PropertyGroup>
+  <!-- Pass /p:SBIE_DEVELOPER=1 to unlock all premium (certificate-gated) features for testing. -->
+  <ItemDefinitionGroup Condition="'$(SBIE_DEVELOPER)'=='1'">
+    <ClCompile>
+      <PreprocessorDefinitions>SBIE_DEVELOPER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='SbieDebug|Win32'">
     <ClCompile>
       <Optimization>Disabled</Optimization>

@@ -567,6 +567,20 @@ _FX NTSTATUS KphValidateCertificate()
 
     Verify_CertInfo.State = 0; // clear
 
+#ifdef SBIE_DEVELOPER
+    // Build with /p:SBIE_DEVELOPER=1 to unlock all premium features for local testing.
+    // Do not ship binaries built with this define.
+    Verify_CertInfo.active = 1;
+    Verify_CertInfo.type = eCertDeveloper;
+    Verify_CertInfo.level = eCertMaxLevel;
+    Verify_CertInfo.opt_desk = 1;
+    Verify_CertInfo.opt_net = 1;
+    Verify_CertInfo.opt_enc = 1;
+    Verify_CertInfo.opt_sec = 1;
+    DbgPrint("Sbie: SBIE_DEVELOPER build - all premium features unlocked\n");
+    return STATUS_SUCCESS;
+#endif
+
     if(!NT_SUCCESS(status = MyInitHash(&hashObj)))
         goto CleanupExit;
 
