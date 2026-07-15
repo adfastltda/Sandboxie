@@ -87,7 +87,7 @@ jobs:
         shell: cmd
         working-directory: Installer
         run: |
-          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /ORelease Sandboxie-Plus.iss /DMyAppVersion=%PLUS_VERSION% /DMyAppArch=x64 /DMyAppSrc=SbiePlus64 /DNoImDisk=1 "/Ssha256=cmd /q /c exit 0"
+          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /ORelease Sandboxie-Plus.iss /DMyAppVersion=%PLUS_VERSION% /DMyAppArch=x64 /DMyAppSrc=SbiePlus64 /DNoImDisk=1 /DNoSign=1
 
       - name: Upload Sandboxie-Plus installer (DEVELOPER UNLOCK)
         uses: actions/upload-artifact@v7.0.1
