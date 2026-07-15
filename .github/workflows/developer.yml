@@ -65,10 +65,42 @@ jobs:
       - name: Merging Build
         run: Installer\copy_build.cmd x64 build_qt6
 
-      - name: Upload Sandboxie x64 (DEVELOPER UNLOCK)
+      - name: Stage files for Inno Setup installer
+        shell: cmd
+        run: |
+          mkdir Installer\Release\SbiePlus64
+          xcopy /E /I /Y Installer\SbiePlus_x64\* Installer\Release\SbiePlus64\
+
+      - name: Read Plus version
+        shell: pwsh
+        run: |
+          $h = Get-Content SandboxiePlus\version.h -Raw
+          $mjr = [regex]::Match($h, 'VERSION_MJR\s+(\d+)').Groups[1].Value
+          $min = [regex]::Match($h, 'VERSION_MIN\s+(\d+)').Groups[1].Value
+          $rev = [regex]::Match($h, 'VERSION_REV\s+(\d+)').Groups[1].Value
+          $upd = [regex]::Match($h, 'VERSION_UPD\s+(\d+)').Groups[1].Value
+          if ([int]$upd -gt 0) { $v = "$mjr.$min.$rev.$upd" } else { $v = "$mjr.$min.$rev" }
+          "PLUS_VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Plus version: $v"
+
+      - name: Build normal installer (Inno Setup)
+        shell: cmd
+        working-directory: Installer
+        run: |
+          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /ORelease Sandboxie-Plus.iss /DMyAppVersion=%PLUS_VERSION% /DMyAppArch=x64 /DMyAppSrc=SbiePlus64 /DNoImDisk=1 "/Ssha256=cmd /q /c exit 0"
+
+      - name: Upload Sandboxie-Plus installer (DEVELOPER UNLOCK)
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: Sandboxie_x64_DeveloperUnlock
+          name: Sandboxie-Plus_x64_Installer_DeveloperUnlock
+          path: |
+            Installer/Release/Sandboxie-Plus-x64-v*.exe
+          retention-days: 14
+
+      - name: Upload portable folder (optional)
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: Sandboxie_x64_DeveloperUnlock_portable
           path: |
             Installer/SbiePlus_x64/*
-          retention-days: 14
+          retention-days: 7

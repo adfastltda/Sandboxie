@@ -53,7 +53,9 @@ Name: "DesktopIcon"; Description: "{cm:CreateDesktopIcon}"; MinVersion: 0.0,5.0;
 Name: "RefreshBuild"; Description: "{cm:RefreshBuild}"; MinVersion: 0.0,5.0; Check: not IsPortable
 ; todo make ARM64 ImDisk Package
 #if MyAppArch == "x64"
+#ifndef NoImDisk
 Name: "InstallImDisk"; Description: "{cm:InstallImDisk}"; MinVersion: 0.0,5.0; Flags: unchecked; Check: IsWin64
+#endif
 #endif
 
 
@@ -84,8 +86,10 @@ Source: ".\Sandboxie-Plus.ini"; DestDir: "{app}"; Flags: ignoreversion onlyifdoe
 
 ; ImDiskTK
 #if MyAppArch == "x64"
+#ifndef NoImDisk
 Source: ".\imdisk_files.cab"; DestDir: "{app}"; Flags: ignoreversion
 Source: ".\imdisk_install.bat"; DestDir: "{app}"; Flags: ignoreversion
+#endif
 #endif
 
 [Icons]
@@ -165,7 +169,9 @@ Filename: "{app}\UpdUtil.exe"; Parameters: {code:GetParams}; StatusMsg: "UpdUtil
 
 ; Install ImDisk 3.0 driver
 #if MyAppArch == "x64"
+#ifndef NoImDisk
 Filename: "{app}\imdisk_install.bat"; StatusMsg: "Installing ImDisk 3.0 Driver..."; Check: IsInstallImDisk
+#endif
 #endif
 
 ; Start the Sbie service.
